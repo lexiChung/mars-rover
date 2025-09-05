@@ -15,14 +15,22 @@ public class MarsRover {
   }
 
   public void executeCommand(Command command) {
+    String currentDirection = this.location.getDirection().toString();
     if (command == Command.M) {
-      String currentDirection = this.location.getDirection().toString();
       switch (currentDirection){
         case "W": this.location.setLocationX(this.getLocation().getLocationX() - 1);break;
         case "E": this.location.setLocationX(this.getLocation().getLocationX() + 1);break;
         case "N": this.location.setLocationY(this.location.getLocationY() + 1) ; break;
         case "S": this.location.setLocationY(this.getLocation().getLocationY() -1);break;
       }
+    }else if(command == Command.L){
+      switch (currentDirection){
+        case "W": this.location.setDirection(Direction.S);break;
+        case "E": this.location.setDirection(Direction.N);break;
+        case "N": this.location.setDirection(Direction.W); break;
+        case "S": this.location.setDirection(Direction.E);break;
+      }
     }
   }
+
 }
