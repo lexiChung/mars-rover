@@ -70,4 +70,17 @@ class DemoTest {
         assertEquals(exceptedLocation.getLocationY(),marsRover.getLocation().getLocationY());
         assertEquals(exceptedLocation.getDirection(),marsRover.getLocation().getDirection());
     }
+
+    @Test
+    void should_turn_left_when_executeCommand_given_L_with_directionW() {
+        //given M
+        Location location = new Location(0,0,Direction.W);
+        MarsRover marsRover = new MarsRover(location);
+        marsRover.executeCommand(Command.L);
+
+        Location exceptedLocation = new Location(0, 0, Direction.S);
+        assertEquals(exceptedLocation.getLocationX(),marsRover.getLocation().getLocationX());
+        assertEquals(exceptedLocation.getLocationY(),marsRover.getLocation().getLocationY());
+        assertEquals(exceptedLocation.getDirection(),marsRover.getLocation().getDirection());
+    }
 }
