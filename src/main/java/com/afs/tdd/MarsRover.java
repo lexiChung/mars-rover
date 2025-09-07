@@ -28,12 +28,16 @@ public class MarsRover {
         case "N": this.location.setDirection(Direction.W); break;
         case "S": this.location.setDirection(Direction.E);break;
       }
-    }else{
+    }else if(command == Command.R){
       switch (currentDirection){
         case "W": this.location.setDirection(Direction.N);break;
         case "E": this.location.setDirection(Direction.S);break;
         case "N": this.location.setDirection(Direction.E); break;
         case "S": this.location.setDirection(Direction.W);break;
+      }
+    }else{
+      switch (currentDirection){
+        case "W": this.location.setLocationX(this.getLocation().getLocationX() + 1);break;
       }
     }
   }
