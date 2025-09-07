@@ -33,6 +33,7 @@ public class MarsRover {
         case "W": this.location.setDirection(Direction.N);break;
         case "E": this.location.setDirection(Direction.S);break;
         case "N": this.location.setDirection(Direction.E); break;
+        case "S": this.location.setDirection(Direction.W);break;
       }
     }
   }
