@@ -211,4 +211,17 @@ class DemoTest {
 
         assertEquals("Invalid command: X", thrown.getMessage());
     }
+
+    @Test
+    void should_operate_multiple_command_when_executeCommand_given_commands_with_W(){
+        Location location = new Location(0,0,Direction.W);
+        MarsRover marsRover = new MarsRover(location);
+        String commands = "MLRB";
+        marsRover.executeCommands(commands);
+
+        Location exceptedLocation = new Location(0, 0, Direction.W);
+        assertEquals(exceptedLocation.getLocationX(),marsRover.getLocation().getLocationX());
+        assertEquals(exceptedLocation.getLocationY(),marsRover.getLocation().getLocationY());
+        assertEquals(exceptedLocation.getDirection(),marsRover.getLocation().getDirection());
+    }
 }

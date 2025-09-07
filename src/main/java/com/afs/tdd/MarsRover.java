@@ -23,10 +23,11 @@ public class MarsRover {
   }
 
   public void executeCommands(String commands){
-    for (char commandChar : commands.toCharArray()) {
-      if(commandChar!='M'&&commandChar!='L'&&commandChar!='R'&&commandChar!='B'){
-        throw new RuntimeException("Invalid command: " + commandChar);
+    for (char command : commands.toCharArray()) {
+      if(command!='M'&&command!='L'&&command!='R'&&command!='B'){
+        throw new RuntimeException("Invalid command: " + command);
       }
+      executeCommand(Command.valueOf(String.valueOf(command)));
     }
   }
 
