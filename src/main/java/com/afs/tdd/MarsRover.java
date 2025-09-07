@@ -38,6 +38,7 @@ public class MarsRover {
     }else{
       switch (currentDirection){
         case "W": this.location.setLocationX(this.getLocation().getLocationX() + 1);break;
+        case "E": this.location.setLocationX(this.getLocation().getLocationX() - 1);break;
       }
     }
   }

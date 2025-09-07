@@ -162,4 +162,16 @@ class DemoTest {
         assertEquals(exceptedLocation.getLocationY(),marsRover.getLocation().getLocationY());
         assertEquals(exceptedLocation.getDirection(),marsRover.getLocation().getDirection());
     }
+
+    @Test
+    void should_back_when_executeCommand_given_B_with_directionE() {
+        Location location = new Location(0,0,Direction.E);
+        MarsRover marsRover = new MarsRover(location);
+        marsRover.executeCommand(Command.B);
+
+        Location exceptedLocation = new Location(-1, 0, Direction.E);
+        assertEquals(exceptedLocation.getLocationX(),marsRover.getLocation().getLocationX());
+        assertEquals(exceptedLocation.getLocationY(),marsRover.getLocation().getLocationY());
+        assertEquals(exceptedLocation.getDirection(),marsRover.getLocation().getDirection());
+    }
 }
