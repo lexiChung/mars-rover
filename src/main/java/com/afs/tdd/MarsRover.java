@@ -1,7 +1,5 @@
 package com.afs.tdd;
 
-import static java.nio.file.Files.move;
-
 public class MarsRover {
 
   private Location location;
@@ -29,6 +27,10 @@ public class MarsRover {
         case "E": this.location.setDirection(Direction.N);break;
         case "N": this.location.setDirection(Direction.W); break;
         case "S": this.location.setDirection(Direction.E);break;
+      }
+    }else{
+      switch (currentDirection){
+        case "W": this.location.setDirection(Direction.N);break;
       }
     }
   }
