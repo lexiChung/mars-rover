@@ -1,6 +1,7 @@
 package com.afs.tdd;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -197,5 +198,17 @@ class DemoTest {
         assertEquals(exceptedLocation.getLocationX(),marsRover.getLocation().getLocationX());
         assertEquals(exceptedLocation.getLocationY(),marsRover.getLocation().getLocationY());
         assertEquals(exceptedLocation.getDirection(),marsRover.getLocation().getDirection());
+    }
+
+    @Test
+    void should_throw_exception_when_executeCommand_given_invalid_commands(){
+        Location location = new Location(0,0,Direction.W);
+        MarsRover marsRover = new MarsRover(location);
+        String commands = "MLRX";
+        RuntimeException thrown = assertThrows(RuntimeException.class, () -> {
+            marsRover.executeCommands(commands);
+        });
+
+        assertEquals("Invalid command: X", thrown.getMessage());
     }
 }

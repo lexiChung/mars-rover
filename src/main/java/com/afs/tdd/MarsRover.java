@@ -22,6 +22,14 @@ public class MarsRover {
     }
   }
 
+  public void executeCommands(String commands){
+    for (char commandChar : commands.toCharArray()) {
+      if(commandChar!='M'&&commandChar!='L'&&commandChar!='R'&&commandChar!='B'){
+        throw new RuntimeException("Invalid command: " + commandChar);
+      }
+    }
+  }
+
   private void moveBack(Direction direction) {
     switch (direction){
       case W: this.location.setLocationX(this.getLocation().getLocationX() + 1);break;
